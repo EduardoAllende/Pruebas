@@ -28,26 +28,22 @@ class Unidad:
             or
             str(self.serial) == busqueda
         )
-""""
-    def modificar_detalles_de_unidad(self):
+    def modificar_detalles_de_unidad(self,opc):
+        if opc == 1:
+            self.serial = input("Ingrese el numero de serie: ").upper()
+        elif opc == 2:
+            self.modelo = input("Ingrese el modelo: ").upper()
+        elif opc == 3:
+            self.causa_raiz = input("Ingrese la causa raiz: ").upper()
+        elif opc == 4:
+            self.debug = input("Ingrese el debug: ").upper()
+        else:
+            print("Opcion no valida")
         self.mostrar_detalles_de_unidad()
-        while True:
-            print("Que atributo modificara?")
-            a = int(input("1-Serial\n2-Modelo\n3-Causa Raiz\n4-Debug\n"))
-            if a == 1:
-                self.serial = input("Ingrese el numero de serie: ")
-            elif a == 2:
-                self.modelo = input("Ingrese el modelo: ")
-            elif a == 3:
-                self.causa_raiz = input("Ingrese la causa raiz: ")
-            elif a == 4:
-                self.debug = input("Ingrese el debug: ")
-            else:
-                print("Opcion no valida")
-            self.mostrar_detalles_de_unidad()
 
-            if input("Modificar otro atributo?(y/n)").lower() == "y":
-                print("OK")
-            else:
-                break
-"""
+        if input("Modificar otro atributo?(y/n)").lower() == "y":
+            print("OK")
+            return 'y'
+        else:
+            print("Saliendo al menu principal...")
+            return 'n'

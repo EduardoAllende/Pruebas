@@ -7,15 +7,14 @@ unidades =[]
 
 def ingresar():
     id = conteo_ids+1
-    serial = input("Ingresa el numero de serie de la unidad: ")
-    modelo = input("Ingresa el modelo de la unidad: ")
-    causa_raiz = input("Ingresa el causa raiz de la unidad: ")
-    debug = input("Ingresa el debug de la unidad: ")
+    serial = str(input("Ingresa el numero de serie de la unidad: ")).upper()
+    modelo = str(input("Ingresa el modelo de la unidad: ")).upper()
+    causa_raiz = str(input("Ingresa el causa raiz de la unidad: ")).upper()
+    debug = str(input("Ingresa el debug de la unidad: ")).upper()
 
     nueva_unidad = Unidad(id,serial,modelo,causa_raiz,debug)
     unidades.append(nueva_unidad)
-
-    print(unidades)
+    nueva_unidad.mostrar_detalles_de_unidad()
 
 def buscar_unidad(ref):
     for unidad in unidades:
@@ -23,8 +22,17 @@ def buscar_unidad(ref):
             print("Unidad Encontrada!")
             unidad.mostrar_detalles_de_unidad()
             break
-
-
+def modificar_unidad(ref):
+    for unidad in unidades:
+        if unidad.buscar_unidad(ref):
+            while True:
+                unidad.mostrar_detalles_de_unidad()
+                opc = int(input("1-Serial\n2-Modelo\n3-Causa raiz\n4-Debug\nIngresar opcion de modificacion: "))
+                if unidad.modificar_detalles_de_unidad(opc) == 'y':
+                    print("Modificando unidad...")
+                else:
+                    print("")
+                    break
 
 #leer archivos
 while True:
@@ -38,6 +46,9 @@ while True:
             supopc = input("Los datos ingresados son correctos?(y/n): ").lower()
             if supopc == "n":
                 print("Corregiendo...")
+                modificar_unidad(str(conteo_ids+1))
+                print("Unidad agregada exitosamente!")
+                break
             #Modificarunidad(idreciente) - funcion local
             elif supopc == "y":
                 print("Unidad agregada exitosamente!")
@@ -50,10 +61,9 @@ while True:
         print(f"Buscando: {busqueda}")
         buscar_unidad(busqueda)
     elif opc == 3:# MODIFICAR UNIDAD -------------------------------------------
-        U = input("ingresa id o numero de serie unidad a modificar: ").upper()
-        print(f"Modificando: {U}")
-        #BuscarUnidad(U)
-        #ModificarUnidad(U)
+        Unidad = input("ingresa id o numero de serie unidad a modificar: ").upper()
+        print(f"Modificando: {Unidad}")
+        modificar_unidad(Unidad)
     elif opc == 4: # LISTA DE UNIDADES -----------------------------------------
         print("Mostrando unidades...")
     elif opc == 0:
